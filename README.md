@@ -1,21 +1,25 @@
 # U-DJ
 
-Professional DJ app for macOS. Built for **Detroit techno, house, trance and dance music**. Pioneer DDJ-200 controller. AI stem separation. Studio-grade beat sync with transient quantization.
+U-DJ is a macOS DJ application built with PyQt6. The repository includes a Pioneer DDJ-200 MIDI integration, two-deck audio playback, track analysis, a library, effects, and optional stem-separation tools.
 
-<img width="1467" height="830" alt="U-DJ Screenshot" src="https://github.com/user-attachments/assets/6014058a-73c6-4ea5-8669-2a57d2bf9b49" />
+<img width="1467" height="830" alt="U-DJ application screenshot" src="https://github.com/user-attachments/assets/6014058a-73c6-4ea5-8669-2a57d2bf9b49" />
 
----
+## Quick start
 
-## Setup
+Requirements: macOS, Python 3.9 or newer, and the packages in `requirements.txt`. Hardware MIDI support depends on the DDJ-200 and its connection to the Mac. Stem separation uses additional packages and model downloads; see [Build from Source](#build-from-source).
 
-1. Connect DDJ-200 via USB **before** launching
-2. Open `U-DJ.app` from Applications
-3. Click **+ Add Folder** → select your music folder
-4. Tracks analyse automatically in the background
-5. Drag a track onto each deck or double-click to load
-6. Press PLAY
+```sh
+git clone https://github.com/ProperProperProper/ddj-200-pro-dj-mac.git
+cd ddj-200-pro-dj-mac
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
 
----
+Add a music folder in the app to populate the library. Stem separation is optional and may download model weights on first use. Audio output, MIDI device support, and processing speed depend on the host system. This is a music playback and mixing tool; check levels and route audio safely before connecting to speakers.
+
+The application entry point is `main.py`; UI code lives in `udj/ui/`, audio and deck logic in `udj/core/`, track analysis and library storage in `udj/library/`, and DDJ-200 MIDI handling in `udj/midi/`. No automated test suite is currently provided.
 
 ## DDJ-200 — Full Control Reference
 
@@ -321,7 +325,7 @@ brew install python@3.9
 ### 3. Clone
 
 ```bash
-git clone https://github.com/ProperProperProper/U-DDJ200.git
+git clone https://github.com/ProperProperProper/ddj-200-pro-dj-mac.git
 cd U-DDJ200
 ```
 
